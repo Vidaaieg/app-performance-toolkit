@@ -10,7 +10,7 @@
 الـ App اللي اتعمل بالـ vibe coding بيشتغل… بس بطيء، والناس بتقفله وتمشي قبل ما تشوف هو بيعمل إيه.
 الخبر الحلو إن أغلب البطء ده بييجي من نفس الـ ١٥ غلطة، وClaude يقدر يصلّحهم لو قلتله بالظبط يدوّر على إيه.
 
-هنا هتلاقي **الـ ١٥ Prompt اللي في الريل**، كل واحد معاه شرح بيعمل إيه وامتى تستخدمه، وفي الآخر **الـ Checklist الكاملة (٣١ نقطة)** هدية.
+هنا هتلاقي **31 Prompt جاهزين**: الـ ١٥ اللي في الريل، و١٦ زيادة يكمّلوا الصورة، وكل واحد معاه شرح بيعمل إيه وامتى تستخدمه. وفي الآخر **الـ Checklist الكاملة (٣١ نقطة)** تفحص بيها الـ App مرة واحدة.
 
 > 💡 انسخ الـ Prompt زي ما هو، وغيّر بس الحاجات اللي بين `[ ]`.
 
@@ -276,9 +276,111 @@ Then read my results and tell me the next 3 fixes with the biggest impact.
 
 ---
 
+## ➕ 16 Prompt زيادة: كده بقوا 31
+
+دول باقي الحاجات اللي بتسرّع الـ App. كل واحد قصير وجاهز، املا الخانات بنفس البيانات اللي فوق.
+
+### 16. 🌍 الملفات الثابتة على CDN
+```
+Make sure every static file in [APP NAME] (JS, CSS, images, fonts) is served through a CDN on [HOSTING], with long cache headers and file names that change when the content changes. List anything that is still served from the app server.
+```
+**بيعمل إيه؟** الملفات بتيجي من أقرب سيرفر للمستخدم بدل سيرفر واحد بعيد.
+
+### 17. 🗜️ ضغط Brotli أو Gzip
+```
+Check whether [APP NAME] on [HOSTING] compresses HTML, JS, CSS and JSON responses with Brotli (or Gzip as a fallback). Turn it on where it is missing and show me the size before and after for the 5 biggest responses.
+```
+**بيعمل إيه؟** الملفات بتتبعت مضغوطة فبتوصل أسرع بكتير.
+
+### 18. 🧹 شيل الـ dependencies اللي مش مستخدمة
+```
+Find npm packages in [APP NAME] that are unused, duplicated or very heavy for what they do. Suggest what to remove or replace with something lighter, and show the bundle size before and after. Do not remove anything without listing where it is used.
+```
+**بيعمل إيه؟** الـ bundle بيخس فالصفحة بتحمّل أسرع.
+
+### 19. ⏱️ Timeout لأي API خارجي
+```
+Find every call from [APP NAME] to an external API (payments, shipping, email, AI). Add a sensible timeout, a retry with backoff where it is safe, and a clear fallback message so one slow service can't freeze the whole page.
+```
+**بيعمل إيه؟** لو خدمة برّه وقعت، الـ App بتاعك ما يقعش معاها.
+
+### 20. 🔎 تتبّع الطلبات البطيئة (OpenTelemetry)
+```
+Add basic tracing to the backend of [APP NAME] ([TECH STACK]) with OpenTelemetry, so I can see how long each request spends in the database, in external APIs and in my own code. Keep it lightweight and tell me where to view the traces for free.
+```
+**بيعمل إيه؟** بتشوف بالظبط أنهي جزء هو اللي مبطّأ الطلب بدل ما تخمّن.
+
+### 21. 📍 السيرفر جنب الداتابيز
+```
+Check which region the [APP NAME] server runs in on [HOSTING] and which region [DATABASE] runs in. If they are far apart, tell me how to move them to the same region and how many milliseconds each query would save.
+```
+**بيعمل إيه؟** كل query بتاخد وقت أقل لأن المسافة بين السيرفر والداتابيز قصرت.
+
+### 22. 🏗️ Render على السيرفر أو وقت الـ build
+```
+List the pages of [APP NAME] and tell me which ones should be rendered at build time (static), which on the server, and which in the browser. Then convert [SLOW PAGES] to the best option for [TECH STACK].
+```
+**بيعمل إيه؟** الصفحة بتوصل جاهزة بدل ما البراوزر يبنيها من الصفر.
+
+### 23. 📦 الـ scripts الخارجية بعد الصفحة
+```
+Find third-party scripts in [APP NAME] (chat widgets, analytics, ads, pixels). Load them after the page is usable (defer / lazy / on interaction) and tell me which ones I can remove completely.
+```
+**بيعمل إيه؟** الصفحة تفتح الأول، والحاجات الإضافية تحمّل بعدها.
+
+### 24. ✂️ قسّم الـ JavaScript حسب الصفحة
+```
+Split the JavaScript of [APP NAME] by route and lazy-load heavy components (charts, editors, maps) only on the pages that use them. Show me the JS size of the home page before and after.
+```
+**بيعمل إيه؟** كل صفحة بتحمّل الكود بتاعها بس.
+
+### 25. 📜 Virtualize للستات الطويلة
+```
+Find lists or tables in [APP NAME] that render more than 100 rows at once. Virtualize them so only the visible rows are in the page, and keep scrolling, search and selection working.
+```
+**بيعمل إيه؟** الصفحة بترسم اللي ظاهر بس حتى لو اللستة فيها آلاف الصفوف.
+
+### 26. 🔌 Connection pooling للداتابيز
+```
+Check how [APP NAME] connects to [DATABASE]. If it opens a new connection per request or runs on serverless, set up connection pooling the recommended way for [HOSTING] and explain the settings in simple words.
+```
+**بيعمل إيه؟** الـ App بيستخدم connections جاهزة بدل ما يفتح واحدة جديدة كل مرة.
+
+### 27. 🔁 امنع الـ re-renders الزيادة
+```
+Find components in [APP NAME] that re-render more than they need to (for example the whole page re-renders when one button changes). Fix them with memoization or by moving state closer to where it is used, and show me which components you changed.
+```
+**بيعمل إيه؟** الحتة اللي اتغيرت بس هي اللي بتتحدث، مش الصفحة كلها.
+
+### 28. 💾 Browser caching للملفات الثابتة
+```
+Set cache headers in [APP NAME] so static files are cached by the browser for a long time, and HTML is always fresh. Show me the final headers for a JS file, an image and an HTML page.
+```
+**بيعمل إيه؟** الزيارة التانية بتفتح في لحظة لأن الملفات موجودة عند المستخدم.
+
+### 29. ⚖️ Load balancing لما الناس تكتر
+```
+Tell me honestly whether [APP NAME] needs more than one app instance today. If yes, set up load balancing on [HOSTING] and make sure sessions and file uploads still work across instances. If not, tell me what traffic level should trigger it.
+```
+**بيعمل إيه؟** الضغط بيتوزع على كذا نسخة بدل ما نسخة واحدة تقع.
+
+### 30. 🔤 الخطوط على الـ domain بتاعك
+```
+Self-host the fonts of [APP NAME], keep only the weights and character sets I actually use (including Arabic if needed), use font-display: swap, and preload the main font. Show me the total font size before and after.
+```
+**بيعمل إيه؟** الكلام بيظهر على طول بدل ما يستنى الخط يحمّل من برّه.
+
+### 31. 📈 قيس سرعة المستخدمين الحقيقيين
+```
+Add real-user performance monitoring to [APP NAME] that records LCP, INP and CLS from real visitors on [USERS DEVICES]. Use a free or cheap tool, and give me a simple weekly view of the slowest pages.
+```
+**بيعمل إيه؟** بتعرف سرعة الـ App عند الناس فعلًا، مش على جهازك بس.
+
+---
+
 ## 🎁 هدية: الـ Checklist الكاملة (٣١ نقطة)
 
-الـ ١٥ اللي فوق هما الأهم. دي القايمة كاملة لو عايز تروح أبعد. ابعتها لـ Claude وقوله: «افحص الـ App على القايمة دي وقولّي إيه الناقص».
+دي نفس الـ 31 نقطة في Prompt واحد، لو عايز تكشف على الـ App كله مرة واحدة. ابعتها لـ Claude وقوله: «افحص الـ App على القايمة دي وقولّي إيه الناقص».
 
 ```
 Audit [APP NAME] against this performance checklist. For each item answer: done / missing / not relevant, with the file and a one-line fix.
